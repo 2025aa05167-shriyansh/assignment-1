@@ -1,0 +1,40 @@
+diff --git a/tests/test_availability_friday_alternatives.py b/tests/test_availability_friday_alternatives.py
+new file mode 100644
+--- /dev/null
++++ b/tests/test_availability_friday_alternatives.py
+@@ -0,0 +1,35 @@
++import tempfile
++import unittest
++from pathlib import Path
++
++from appointment_assistant.store import BookingStore
++from appointment_assistant.tools import check_availability
++
++
++class WeekendAlternativeTests(unittest.TestCase):
++    def setUp(self) -> None:
++        self.temp_dir = tempfile.TemporaryDirectory()
++        database = Path(self.temp_dir.name) / "weekend-alternatives.sqlite3"
++        self.store = BookingStore(database)
++
++    def tearDown(self) -> None:
++        self.temp_dir.cleanup()
++
++    def test_friday_closing_time_alternatives_skip_weekend(self) -> None:
++        self.store.create_booking(
++            "occupied", "consultation", "2027-01-08", "16:30"
++        )
++
++        result = check_availability(
++            self.store, "check-up", "2027-01-08", "16:30"
++        )
++
++        self.assertFalse(result.available)
++        self.assertEqual(
++            result.suggested_slots,
++            (
++                ("2027-01-11", "09:00"),
++                ("2027-01-11", "09:30"),
++                ("2027-01-11", "10:00"),
++            ),
++        )

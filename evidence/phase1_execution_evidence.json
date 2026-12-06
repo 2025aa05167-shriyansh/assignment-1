@@ -1,0 +1,260 @@
+{
+  "execution_method": "Actual POST /chat requests to the FastAPI application using Starlette TestClient and a temporary SQLite database.",
+  "scenarios": [
+    {
+      "id": "UC01",
+      "purpose": "Book a fully specified available appointment.",
+      "steps": [
+        {
+          "input": "Book a consultation on 2027-01-05 at 10:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc01",
+            "reply": "Consultation is available on 2027-01-05 at 10:00. Would you like me to confirm this booking?",
+            "status": "awaiting_confirmation",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc01",
+            "reply": "Booking confirmed: consultation on 2027-01-05 at 10:00. Your booking number is 1.",
+            "status": "booked",
+            "actions": [
+              "check_availability",
+              "create_booking"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "UC04",
+      "purpose": "Recall a confirmed booking from persistent history.",
+      "steps": [
+        {
+          "input": "What did I book?",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc01",
+            "reply": "Your latest booking is consultation on 2027-01-05 at 10:00 (booking #1).",
+            "status": "booking_recalled",
+            "actions": [
+              "read_booking_memory"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "UC02",
+      "purpose": "Retain slots across several turns and an app-instance recreation.",
+      "steps": [
+        {
+          "input": "I need a haircut",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc02",
+            "reply": "Sure, I can help with a haircut. What date would you like? Please use YYYY-MM-DD.",
+            "status": "collecting_slots",
+            "actions": []
+          }
+        },
+        {
+          "input": "2027-01-06",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc02",
+            "reply": "What time would you prefer? Use a time such as 10:00 or 2:30 PM.",
+            "status": "collecting_slots",
+            "actions": []
+          }
+        },
+        {
+          "input": "11:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc02",
+            "reply": "Haircut is available on 2027-01-06 at 11:00. Would you like me to confirm this booking?",
+            "status": "awaiting_confirmation",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc02",
+            "reply": "Booking confirmed: haircut on 2027-01-06 at 11:00. Your booking number is 2.",
+            "status": "booked",
+            "actions": [
+              "check_availability",
+              "create_booking"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "UC03",
+      "purpose": "Reject a weekend slot and offer alternatives.",
+      "steps": [
+        {
+          "input": "Book a check-up on 2027-01-10 at 10:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc03",
+            "reply": "That slot is unavailable: appointments are available Monday through Friday. Available alternatives: 2027-01-11 at 09:00, 2027-01-11 at 09:30, 2027-01-11 at 10:00. Please send another date or time.",
+            "status": "unavailable",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "UC05",
+      "purpose": "Decline a proposed booking without creating a record.",
+      "steps": [
+        {
+          "input": "Book a consultation on 2027-01-12 at 14:30",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc05",
+            "reply": "Consultation is available on 2027-01-12 at 14:30. Would you like me to confirm this booking?",
+            "status": "awaiting_confirmation",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        },
+        {
+          "input": "no",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc05",
+            "reply": "Request cancelled. No booking was created.",
+            "status": "cancelled",
+            "actions": [
+              "clear_pending_booking"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "UC06",
+      "purpose": "Replace a pending time and confirm only the revised slot.",
+      "steps": [
+        {
+          "input": "Book a consultation on 2027-01-13 at 10:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc06",
+            "reply": "Consultation is available on 2027-01-13 at 10:00. Would you like me to confirm this booking?",
+            "status": "awaiting_confirmation",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        },
+        {
+          "input": "Actually, 11:00 works better",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc06",
+            "reply": "Consultation is available on 2027-01-13 at 11:00. Would you like me to confirm this booking?",
+            "status": "awaiting_confirmation",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        },
+        {
+          "input": "yes",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc06",
+            "reply": "Booking confirmed: consultation on 2027-01-13 at 11:00. Your booking number is 3.",
+            "status": "booked",
+            "actions": [
+              "check_availability",
+              "create_booking"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "UC07",
+      "purpose": "Clear a pending booking when the user starts over.",
+      "steps": [
+        {
+          "input": "Book a haircut on 2027-01-15 at 10:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc07",
+            "reply": "Haircut is available on 2027-01-15 at 10:00. Would you like me to confirm this booking?",
+            "status": "awaiting_confirmation",
+            "actions": [
+              "check_availability"
+            ]
+          }
+        },
+        {
+          "input": "start over",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "uc07",
+            "reply": "Starting over. Which service would you like? I can book a consultation, check-up, or haircut.",
+            "status": "reset",
+            "actions": [
+              "clear_conversation_state"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "negative_tests": [
+    {
+      "id": "NEG01",
+      "purpose": "Reject a date that is not a valid calendar date.",
+      "steps": [
+        {
+          "input": "Book a consultation on 2027-02-30 at 10:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "neg01",
+            "reply": "That date is invalid. Please use YYYY-MM-DD.",
+            "status": "invalid_input",
+            "actions": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "NEG02",
+      "purpose": "Do not book a service outside the supported catalogue.",
+      "steps": [
+        {
+          "input": "Book a massage on 2027-01-05 at 10:00",
+          "http_status": 200,
+          "output": {
+            "conversation_id": "neg02",
+            "reply": "Which service would you like? I can book a consultation, check-up, or haircut.",
+            "status": "collecting_slots",
+            "actions": []
+          }
+        }
+      ]
+    }
+  ]
+}

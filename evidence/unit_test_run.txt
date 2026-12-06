@@ -1,0 +1,24 @@
+test_a_confirmed_slot_cannot_be_double_booked (test_assistant.AppointmentAssistantTests.test_a_confirmed_slot_cannot_be_double_booked) ... ok
+test_api_rejects_invalid_conversation_id (test_assistant.AppointmentAssistantTests.test_api_rejects_invalid_conversation_id) ... ok
+test_api_rejects_overlong_message (test_assistant.AppointmentAssistantTests.test_api_rejects_overlong_message) ... ok
+test_availability_alternatives_are_ordered_and_limited (test_assistant.AppointmentAssistantTests.test_availability_alternatives_are_ordered_and_limited) ... ok
+test_availability_alternatives_skip_booked_slots (test_assistant.AppointmentAssistantTests.test_availability_alternatives_skip_booked_slots) ... ok
+test_availability_enforces_opening_hour_boundaries (test_assistant.AppointmentAssistantTests.test_availability_enforces_opening_hour_boundaries) ... ok
+test_blank_message_is_rejected (test_assistant.AppointmentAssistantTests.test_blank_message_is_rejected) ... ok
+test_booking_requires_confirmation_and_can_be_recalled (test_assistant.AppointmentAssistantTests.test_booking_requires_confirmation_and_can_be_recalled) ... ok
+test_changing_time_rechecks_before_confirmation (test_assistant.AppointmentAssistantTests.test_changing_time_rechecks_before_confirmation) ... ok
+test_declining_confirmation_does_not_create_booking (test_assistant.AppointmentAssistantTests.test_declining_confirmation_does_not_create_booking) ... ok
+test_invalid_calendar_date_is_rejected (test_assistant.AppointmentAssistantTests.test_invalid_calendar_date_is_rejected) ... ok
+test_slot_filling_retains_context_across_turns (test_assistant.AppointmentAssistantTests.test_slot_filling_retains_context_across_turns) ... ok
+test_start_over_clears_pending_booking (test_assistant.AppointmentAssistantTests.test_start_over_clears_pending_booking) ... ok
+test_state_survives_app_recreation (test_assistant.AppointmentAssistantTests.test_state_survives_app_recreation) ... ok
+test_store_rejects_duplicate_date_time (test_assistant.AppointmentAssistantTests.test_store_rejects_duplicate_date_time) ... ok
+test_store_round_trips_pending_booking_state (test_assistant.AppointmentAssistantTests.test_store_round_trips_pending_booking_state) ... ok
+test_twelve_hour_time_is_normalized (test_assistant.AppointmentAssistantTests.test_twelve_hour_time_is_normalized) ... ok
+test_unsupported_service_is_not_booked (test_assistant.AppointmentAssistantTests.test_unsupported_service_is_not_booked) ... ok
+test_weekend_slot_is_rejected_with_alternatives (test_assistant.AppointmentAssistantTests.test_weekend_slot_is_rejected_with_alternatives) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.464s
+
+OK
