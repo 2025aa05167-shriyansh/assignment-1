@@ -13,19 +13,6 @@ This guide labels concrete work separately for each member. The code and tests l
 
 The task tags identify planned ownership only. They are not evidence that a member has completed or authored the prepared changes.
 
-## Isolated local patches for team handoff
-
-The `handoff` folder contains a clean ZIP snapshot plus one independent patch per member. These patches add separate follow-up work on top of the prepared project, so members can apply them on separate branches without competing edits to the same test file:
-
-| Patch | Member | Follow-up change |
-|---|---|---|
-| `TASK-SD-API.patch` | Shriyansh Dwivedi | Test that a message at the 1,000-character API limit is accepted. |
-| `TASK-KS-STORE.patch` | Kamaraj S. | Test that the SQLite store remains usable after a duplicate-slot rejection. |
-| `TASK-PR-TOOL.patch` | Prajapati Rutul | Test that Friday closing-time alternatives skip the weekend. |
-| `TASK-RB-DIALOGUE.patch` | Ranjan Basak | Add and test `start again` as a reset command. |
-
-Use `handoff/README.md` for the sharing and commit workflow, and `handoff/member_component_map.md` to distinguish each component already in the shared base from the member's patch delta. Run the focused test and full suite, and commit from the member's own branch. The current prepared tests and implementation described below remain part of the shared base; a patch is a separate follow-up, not a claim that the member authored the base.
-
 ## `TASK-SD-API` — Shriyansh: API input validation
 
 ### Learn the existing path
